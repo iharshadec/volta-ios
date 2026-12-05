@@ -1,0 +1,9 @@
+Volta.xcodeproj/
+build/
+Payload/
+*.ipa
+.build/
+DerivedData/
+xcuserdata/
+.DS_Store
+App/Info.plist
