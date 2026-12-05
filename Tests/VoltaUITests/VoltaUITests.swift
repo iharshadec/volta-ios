@@ -42,14 +42,21 @@ final class VoltaUITests: XCTestCase {
         try? screenshot.pngRepresentation.write(to: URL(fileURLWithPath: dir).appendingPathComponent("\(device)__\(name).png"))
     }
 
+    /// Taps until the field has keyboard focus (the first tap can land before the field is ready), then types.
+    private func type(_ text: String, into field: XCUIElement) {
+        for _ in 0..<5 {
+            field.tap()
+            if (field.value(forKey: "hasKeyboardFocus") as? Bool) == true { break }
+            usleep(500_000)
+        }
+        field.typeText(text)
+    }
+
     private func signIn(_ app: XCUIApplication, password: String = "secret-pass") {
         let phone = app.textFields["signin.phone"]
         XCTAssertTrue(phone.waitForExistence(timeout: 10), "sign-in screen did not appear")
-        phone.tap()
-        phone.typeText("9876543210")
-        let pass = app.secureTextFields["signin.password"]
-        pass.tap()
-        pass.typeText(password)
+        type("9876543210", into: phone)
+        type(password, into: app.secureTextFields["signin.password"])
         app.buttons["signin.continue"].tap()
     }
 
@@ -85,14 +92,12 @@ final class VoltaUITests: XCTestCase {
         XCTAssertFalse(continueButton.isEnabled, "Continue must wait for a phone number and password")
 
         // Only digits are kept, at most 10.
-        phone.tap()
-        phone.typeText("98765432109")
+        type("98765432109", into: phone)
         XCTAssertEqual(phone.value as? String, "9876543210")
         XCTAssertFalse(continueButton.isEnabled, "Continue must wait for a password")
 
         let pass = app.secureTextFields["signin.password"]
-        pass.tap()
-        pass.typeText("12345")
+        type("12345", into: pass)
         XCTAssertFalse(continueButton.isEnabled, "Passwords under 6 characters are refused")
         pass.typeText("6")
         XCTAssertTrue(continueButton.isEnabled)
