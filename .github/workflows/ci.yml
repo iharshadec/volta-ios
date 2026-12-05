@@ -1,0 +1,86 @@
+name: CI
+
+on:
+  push:
+    branches: ["**"]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  package-tests:
+    name: VoltaKit tests
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Xcode version
+        run: xcodebuild -version
+      - name: Test VoltaKit
+        run: |
+          set +e
+          swift test --package-path Packages/VoltaKit 2>&1 | tee test.log
+          status=${PIPESTATUS[0]}
+          if [ "$status" -ne 0 ]; then
+            msg=$(grep -E "error:|failed|Fatal" test.log | sort -u | head -60 | sed 's/%/%25/g' | awk 'BEGIN{ORS="%0A"}{print}')
+            echo "::error title=swift test failed::${msg}"
+          fi
+          exit $status
+
+  build-ipa:
+    name: Build unsigned IPA
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Generate project
+        run: xcodegen generate
+      - name: Build
+        run: |
+          set +e
+          xcodebuild -project Volta.xcodeproj -scheme Volta -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            build > build.log 2>&1
+          status=$?
+          if [ "$status" -ne 0 ]; then
+            msg=$(grep -E "error:|BUILD FAILED" build.log | sed -E 's#^.*/(App|Packages)/#\1/#' | sort -u | head -60 | sed 's/%/%25/g' | awk 'BEGIN{ORS="%0A"}{print}')
+            echo "::error title=xcodebuild failed::${msg}"
+          fi
+          tail -40 build.log
+          exit $status
+      - name: Package IPA
+        run: |
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/Volta.app Payload/
+          zip -qry Volta.ipa Payload
+          shasum -a 256 Volta.ipa > Volta.ipa.sha256
+          ls -la Volta.ipa
+          cat Volta.ipa.sha256
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Volta-ipa
+          path: |
+            Volta.ipa
+            Volta.ipa.sha256
+          retention-days: 14
+      - name: Publish release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          prerelease: true
+          files: |
+            Volta.ipa
+            Volta.ipa.sha256
+          body: |
+            Unsigned build for sideloading. Install with AltStore or Sideloadly and your free Apple ID; see docs/INSTALL.md.
+
+            Volta is an independent project, not made by or affiliated with MG Motor India or SAIC.
