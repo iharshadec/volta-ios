@@ -53,9 +53,20 @@ final class VoltaUITests: XCTestCase {
         app.buttons["signin.continue"].tap()
     }
 
+    /// iOS offers to save the password to the Passwords app after a sign-in; the tests decline.
+    private func dismissSavePasswordPrompt(_ app: XCUIApplication) {
+        for candidate in [app.buttons["Not Now"], XCUIApplication(bundleIdentifier: "com.apple.springboard").buttons["Not Now"]] {
+            if candidate.waitForExistence(timeout: 4) {
+                candidate.tap()
+                return
+            }
+        }
+    }
+
     private func waitForDashboard(_ app: XCUIApplication) {
         let soc = app.staticTexts["dashboard.soc"]
         XCTAssertTrue(soc.waitForExistence(timeout: 40), "dashboard did not show a battery reading")
+        dismissSavePasswordPrompt(app)
         let deadline = Date().addingTimeInterval(40)
         while soc.label.contains("–"), Date() < deadline { usleep(300_000) }
         XCTAssertEqual(soc.label, "59 %")
@@ -85,6 +96,8 @@ final class VoltaUITests: XCTestCase {
         XCTAssertFalse(continueButton.isEnabled, "Passwords under 6 characters are refused")
         pass.typeText("6")
         XCTAssertTrue(continueButton.isEnabled)
+        // Screenshots don't show the contents of password fields; check the 6 hidden characters are there.
+        XCTAssertEqual((pass.value as? String)?.count, 6)
         shot("02-signin-filled")
     }
 
@@ -147,7 +160,9 @@ final class VoltaUITests: XCTestCase {
         let app = launch("success")
         signIn(app)
         waitForDashboard(app)
-        app.buttons["Settings"].tap()
+        let gear = app.buttons["Settings"]
+        XCTAssertTrue(gear.waitForExistence(timeout: 5))
+        gear.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
         XCTAssertTrue(app.staticTexts["+91 98765 •••10"].waitForExistence(timeout: 5))
         shot("11-settings")
         app.buttons["Sign out"].firstMatch.tap()
