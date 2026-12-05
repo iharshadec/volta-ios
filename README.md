@@ -9,7 +9,7 @@ login stays on your phone.
 > Volta is an independent project. It is not made by, endorsed by or affiliated with MG Motor India or SAIC.
 > "MG" and "i-SMART" are their trademarks, used here only to say what the app works with.
 
-## Status: 0.1.0, first version
+## Status: 0.1.1, first version
 
 - Sign in to MG i-SMART: session reuse, reconnect, the 3-logins-per-hour guard, no retry of rejected passwords
 - Dashboard: battery, range, charging, locks, doors, windows, lights, tyres, 12 V battery, cabin and outside
