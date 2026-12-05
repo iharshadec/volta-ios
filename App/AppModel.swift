@@ -31,11 +31,33 @@ final class AppModel {
     private let client: ISmartClient
 
     init() {
-        Keychain.wipeIfFreshInstall()
+        let env = ProcessInfo.processInfo.environment
+        var transport: HTTPTransport = URLSessionTransport()
+        var pollDelayMs: UInt64 = 1500
+        if let scenario = env["VOLTA_UITEST_SCENARIO"].flatMap(DemoServer.Scenario.init(rawValue:)) {
+            // UI tests only: start clean and talk to the recorded demo server instead of MG.
+            Keychain.clearAll()
+            StateCache.clear()
+            DefaultsLoginHistory().save([])
+            if env["VOLTA_UITEST_SIGNED_IN"] == "1" {
+                Keychain.set(.phone, "9876543210")
+                Keychain.set(.password, "demo-password")
+            }
+            if env["VOLTA_UITEST_THROTTLED"] == "1" {
+                let now = Date()
+                DefaultsLoginHistory().save([now.addingTimeInterval(-1800), now.addingTimeInterval(-900), now.addingTimeInterval(-60)])
+            }
+            transport = DemoServer(scenario: scenario)
+            pollDelayMs = 300
+        } else {
+            Keychain.wipeIfFreshInstall()
+        }
         client = ISmartClient(
+            transport: transport,
             credentials: { Keychain.credentials },
             sessions: KeychainSessionStore(),
-            loginHistory: DefaultsLoginHistory()
+            loginHistory: DefaultsLoginHistory(),
+            pollDelayMs: pollDelayMs
         )
         if Keychain.credentials != nil {
             link = .connected

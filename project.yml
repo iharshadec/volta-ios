@@ -27,7 +27,9 @@ targets:
     dependencies:
       - package: VoltaKit
         product: VoltaISmart
-    scheme: {}
+    scheme:
+      testTargets:
+        - VoltaUITests
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: org.volta.app
@@ -56,3 +58,17 @@ targets:
           - DMSans-Medium.ttf
           - DMSans-SemiBold.ttf
           - DMSans-Bold.ttf
+
+  VoltaUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: Tests/VoltaUITests
+    dependencies:
+      - target: Volta
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.volta.app.uitests
+        TARGETED_DEVICE_FAMILY: "1"
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: Volta

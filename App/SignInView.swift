@@ -30,6 +30,7 @@ struct SignInView: View {
                     title: busy ? "Signing in…" : (problem == nil ? "Continue" : "Try again"),
                     busy: busy,
                     enabled: canSubmit,
+                    id: "signin.continue",
                     action: submit
                 )
                 if problem?.title == "MG rejected the sign-in" {
@@ -78,6 +79,7 @@ struct SignInView: View {
                     .keyboardType(.phonePad)
                     .textContentType(.telephoneNumber)
                     .focused($focus, equals: .phone)
+                    .accessibilityIdentifier("signin.phone")
                     .onChange(of: phone) { _, new in
                         var digits = new.filter { $0.isASCII && $0.isNumber }
                         if digits.count > 10, digits.hasPrefix("91") { digits = String(digits.dropFirst(2)) }
@@ -91,8 +93,10 @@ struct SignInView: View {
                 Group {
                     if showPassword {
                         TextField("MG i-SMART password", text: $password)
+                            .accessibilityIdentifier("signin.password")
                     } else {
                         SecureField("MG i-SMART password", text: $password)
+                            .accessibilityIdentifier("signin.password")
                     }
                 }
                 .textContentType(.password)

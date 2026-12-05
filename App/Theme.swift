@@ -158,6 +158,7 @@ struct PrimaryButton: View {
     let title: String
     var busy = false
     var enabled = true
+    var id: String?
     let action: () -> Void
 
     var body: some View {
@@ -172,6 +173,7 @@ struct PrimaryButton: View {
         }
         .buttonStyle(PressScale())
         .disabled(!enabled || busy)
+        .accessibilityIdentifier(id ?? title)
     }
 }
 

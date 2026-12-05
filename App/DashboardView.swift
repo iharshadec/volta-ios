@@ -156,6 +156,7 @@ struct DashboardView: View {
                             .font(VFont.regular(46, relativeTo: .largeTitle))
                             .monospacedDigit()
                             .tracking(-1.5)
+                            .accessibilityIdentifier("dashboard.range")
                         Text("km").font(VFont.regular(20)).foregroundStyle(VC.muted)
                     }
                     Text("car's range estimate").font(VFont.bodySmall).foregroundStyle(VC.muted)
@@ -167,6 +168,7 @@ struct DashboardView: View {
                         .monospacedDigit()
                         .tracking(-1.5)
                         .foregroundStyle(low ? VC.amber : VC.text)
+                        .accessibilityIdentifier("dashboard.soc")
                     if let odo = snapshot.odometerKm {
                         Text("Odometer \(Fmt.int(odo)) km").font(VFont.bodySmall).foregroundStyle(VC.muted)
                     }

@@ -90,6 +90,62 @@ final class ClientFlowTests: XCTestCase {
         }
     }
 
+    func testDemoServerSignInVehiclesAndRead() async throws {
+        let sessions = InMemorySessionStore()
+        let client = ISmartClient(
+            transport: DemoServer(scenario: .success, latencyMs: 0),
+            credentials: { Credentials(phone: "9876543210", password: "secret-pass") },
+            sessions: sessions,
+            pollDelayMs: 0, commandDelayMs: 0, loginRetryDelayMs: 0
+        )
+        let session = try await client.signIn()
+        XCTAssertEqual(session.uid.count, 50)
+        XCTAssertTrue(session.uid.hasSuffix("12345678901234"))
+        XCTAssertEqual(sessions.load(), session)
+        let vehicles = try await client.vehicles()
+        XCTAssertEqual(vehicles.map(\.vin), [DemoServer.demoVin])
+        XCTAssertEqual(CarIdentity.of(vehicles.first).displayName, "Windsor Pro")
+        let reading = try await client.read()
+        XCTAssertEqual(reading.snapshot.socPercent, 59)
+        XCTAssertNotNil(reading.charge)
+        try await client.checkPin(try MgCrypto.pinHash("1234"))
+    }
+
+    func testDemoServerWrongPasswordAndOffline() async throws {
+        let wrong = ISmartClient(
+            transport: DemoServer(scenario: .wrongPassword, latencyMs: 0),
+            credentials: { Credentials(phone: "9876543210", password: "secret-pass") },
+            sessions: InMemorySessionStore(),
+            pollDelayMs: 0, commandDelayMs: 0, loginRetryDelayMs: 0
+        )
+        do {
+            try await wrong.signIn()
+            XCTFail("expected rejection")
+        } catch let ISmartError.loginRejected(message) {
+            XCTAssertEqual(message, "Incorrect mobile number or password.")
+        }
+        let mfa = ISmartClient(
+            transport: DemoServer(scenario: .mfa, latencyMs: 0),
+            credentials: { Credentials(phone: "9876543210", password: "secret-pass") },
+            sessions: InMemorySessionStore(),
+            pollDelayMs: 0, commandDelayMs: 0, loginRetryDelayMs: 0
+        )
+        do {
+            try await mfa.signIn()
+            XCTFail("expected MFA")
+        } catch ISmartError.mfaRequired {}
+        let offline = ISmartClient(
+            transport: DemoServer(scenario: .offline, latencyMs: 0),
+            credentials: { Credentials(phone: "9876543210", password: "secret-pass") },
+            sessions: InMemorySessionStore(),
+            pollDelayMs: 0, commandDelayMs: 0, loginRetryDelayMs: 0
+        )
+        do {
+            try await offline.signIn()
+            XCTFail("expected offline")
+        } catch is URLError {}
+    }
+
     func testRejectedLoginIsNeverRetried() async throws {
         let d = try Tap.encodeDispatcherV11(Tap.DispatcherV11(
             uid: nil, token: nil, applicationId: "001", vin: nil, eventCreationTime: 0, eventId: nil, messageId: 2,
