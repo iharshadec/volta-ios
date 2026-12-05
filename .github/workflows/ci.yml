@@ -56,6 +56,20 @@ jobs:
           fi
           tail -40 build.log
           exit $status
+      - name: Verify app bundle
+        run: |
+          APP=build/Build/Products/Release-iphoneos/Volta.app
+          for f in Volta Info.plist Assets.car car_locked.webp car_charging.webp model_zs_locked.webp \
+                   DMSans-Regular.ttf DMSans-Bold.ttf; do
+            if [ ! -e "$APP/$f" ]; then echo "::error title=Missing from app bundle::$f"; missing=1; fi
+          done
+          /usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" "$APP/Info.plist"
+          /usr/libexec/PlistBuddy -c "Print :CFBundleIdentifier" "$APP/Info.plist"
+          /usr/libexec/PlistBuddy -c "Print :MinimumOSVersion" "$APP/Info.plist"
+          /usr/libexec/PlistBuddy -c "Print :UIAppFonts" "$APP/Info.plist"
+          /usr/libexec/PlistBuddy -c "Print :CFBundleIcons" "$APP/Info.plist" || { echo "::error title=No app icon in Info.plist::"; missing=1; }
+          echo "::notice title=App bundle::version $(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$APP/Info.plist"), $(du -sh "$APP" | cut -f1)"
+          exit ${missing:-0}
       - name: Package IPA
         run: |
           mkdir -p Payload
