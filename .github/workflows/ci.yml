@@ -68,7 +68,7 @@ jobs:
           export TEST_RUNNER_SCREENSHOT_DIR="$PWD/screenshots"
           xcodebuild test -project Volta.xcodeproj -scheme Volta -configuration Debug \
             -destination "id=${{ steps.sims.outputs.big }}" -destination "id=${{ steps.sims.outputs.small }}" \
-            -resultBundlePath ui.xcresult CODE_SIGNING_ALLOWED=NO > ui.log 2>&1
+            -resultBundlePath ui.xcresult             CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM= > ui.log 2>&1
           status=$?
           grep -iE "Test Case .*(passed|failed)|Executed" ui.log | tail -40
           if [ "$status" -ne 0 ]; then

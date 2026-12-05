@@ -1,5 +1,6 @@
 import Foundation
 import Observation
+import Security
 import VoltaISmart
 
 enum LinkState: Equatable {
@@ -97,8 +98,14 @@ final class AppModel {
         } catch {
             return SignInProblem(title: "Sign-in didn't work", body: "Check the mobile number")
         }
-        Keychain.set(.phone, normalized)
-        Keychain.set(.password, password)
+        let saved = [Keychain.set(.phone, normalized), Keychain.set(.password, password)]
+        if let failure = saved.first(where: { $0 != errSecSuccess }) {
+            Keychain.clearMgLogin()
+            return SignInProblem(
+                title: "Couldn't save your login",
+                body: "This iPhone refused to store it securely (Keychain error \(failure)). Nothing was sent to MG."
+            )
+        }
         do {
             try await client.signIn()
             let vehicles = try await client.vehicles()

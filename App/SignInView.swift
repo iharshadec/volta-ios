@@ -99,6 +99,8 @@ struct SignInView: View {
                             .accessibilityIdentifier("signin.password")
                     }
                 }
+                // DM Sans has no "●", which iOS draws for hidden characters: the system font keeps the dots visible.
+                .font(.system(size: 17))
                 .textContentType(.password)
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()

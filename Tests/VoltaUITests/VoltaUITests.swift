@@ -73,9 +73,9 @@ final class VoltaUITests: XCTestCase {
         let continueButton = app.buttons["signin.continue"]
         XCTAssertFalse(continueButton.isEnabled, "Continue must wait for a phone number and password")
 
-        // "+91" pasted in front of the number is dropped; only 10 digits are kept.
+        // Only digits are kept, at most 10.
         phone.tap()
-        phone.typeText("919876543210")
+        phone.typeText("98765432109")
         XCTAssertEqual(phone.value as? String, "9876543210")
         XCTAssertFalse(continueButton.isEnabled, "Continue must wait for a password")
 

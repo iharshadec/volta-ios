@@ -35,19 +35,23 @@ enum Keychain {
         return String(data: data, encoding: .utf8)
     }
 
-    static func set(_ key: Key, _ value: String?) {
+    /// Saves (or, with nil, deletes) a value. Returns the Keychain status: errSecSuccess when it worked.
+    @discardableResult
+    static func set(_ key: Key, _ value: String?) -> OSStatus {
         guard let value else {
             delete(key)
-            return
+            return errSecSuccess
         }
         let data = Data(value.utf8)
         let update: [String: Any] = [kSecValueData as String: data]
-        if SecItemUpdate(query(key) as CFDictionary, update as CFDictionary) == errSecItemNotFound {
+        var status = SecItemUpdate(query(key) as CFDictionary, update as CFDictionary)
+        if status == errSecItemNotFound {
             var add = query(key)
             add[kSecValueData as String] = data
             add[kSecAttrAccessible as String] = kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly
-            SecItemAdd(add as CFDictionary, nil)
+            status = SecItemAdd(add as CFDictionary, nil)
         }
+        return status
     }
 
     static func delete(_ key: Key) {
