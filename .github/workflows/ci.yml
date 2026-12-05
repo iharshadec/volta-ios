@@ -65,17 +65,17 @@ jobs:
         run: |
           set +e
           mkdir -p screenshots
+          export TEST_RUNNER_SCREENSHOT_DIR="$PWD/screenshots"
           xcodebuild test -project Volta.xcodeproj -scheme Volta -configuration Debug \
             -destination "id=${{ steps.sims.outputs.big }}" -destination "id=${{ steps.sims.outputs.small }}" \
-            -resultBundlePath ui.xcresult CODE_SIGNING_ALLOWED=NO \
-            TEST_RUNNER_SCREENSHOT_DIR="$PWD/screenshots" > ui.log 2>&1
+            -resultBundlePath ui.xcresult CODE_SIGNING_ALLOWED=NO > ui.log 2>&1
           status=$?
-          grep -E "Test Case .*(passed|failed)|Executed" ui.log | tail -40
+          grep -iE "Test Case .*(passed|failed)|Executed" ui.log | tail -40
           if [ "$status" -ne 0 ]; then
             msg=$(grep -E "error:|failed|BUILD FAILED" ui.log | sed -E 's#^.*/(App|Packages|Tests)/#\1/#' | sort -u | head -60 | sed 's/%/%25/g' | awk 'BEGIN{ORS="%0A"}{print}')
             echo "::error title=UI tests failed::${msg}"
           fi
-          passed=$(grep -cE "Test Case .* passed" ui.log); failed=$(grep -cE "Test Case .* failed" ui.log)
+          passed=$(grep -ciE "Test Case .* passed" ui.log); failed=$(grep -ciE "Test Case .* failed" ui.log)
           echo "::notice title=UI tests::${passed} passed, ${failed} failed on ${{ steps.sims.outputs.names }}"
           exit $status
       - name: Publish screenshots to the ci-screenshots branch
@@ -83,10 +83,15 @@ jobs:
         env:
           TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          ls screenshots || exit 0
-          mkdir pub && cp -R screenshots/. pub/ && cd pub
-          (cd .. && grep -E "Test Case .*(passed|failed)|error:" ui.log) > results.txt || true
-          ls *.png > index.txt || true
+          mkdir -p pub/attachments
+          cp -R screenshots/. pub/ 2>/dev/null || true
+          xcrun xcresulttool get test-results summary --path ui.xcresult > pub/summary.json 2>/dev/null || true
+          xcrun xcresulttool get test-results tests --path ui.xcresult > pub/tests.json 2>/dev/null || true
+          xcrun xcresulttool export attachments --path ui.xcresult --output-path pub/attachments 2>/dev/null || true
+          grep -iE "error:|failed|fatal|crash" ui.log | head -200 > pub/log-errors.txt || true
+          tail -300 ui.log > pub/log-tail.txt || true
+          cd pub
+          find . -name "*.png" | sort > index.txt || true
           echo "${GITHUB_SHA}" > SOURCE.txt
           git init -q -b ci-screenshots
           git config user.name "github-actions"
