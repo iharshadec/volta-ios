@@ -58,10 +58,11 @@
 | Open-Meteo | coarse location (rounded to 0.01°) | cabin temperature estimate for pre-cool |
 | Apple | nothing beyond what the OS does; Foundation Models run on-device | — |
 
-### App Store privacy label
-"Data Not Collected". The developer collects nothing; data goes to third parties that the user chooses (MG, Google).
+### Data collected by the project
+None. The project collects nothing; data goes only to third parties that the user chooses (MG, Google). There is no
+App Store listing (D11), but the same statement appears in `docs/PRIVACY.md`.
 
-**Privacy manifest** (`PrivacyInfo.xcprivacy`):
+**Privacy manifest** (good practice even when sideloaded) (`PrivacyInfo.xcprivacy`):
 - required-reason APIs:
   - UserDefaults `CA92.1`
   - file timestamps, if used
@@ -97,5 +98,8 @@
   - Lucide (ISC)
   - mg-ismart-india-client (MIT; **credit John Lazarus**)
   - saic-python-mqtt-gateway (tyre and battery handling reference)
-- **Trademark disclaimer** in the README, About and App Store description.
-- **App Store review risk:** the app uses an unofficial API and mimics MG's client. See R1 and R2.
+- **Trademark disclaimer** in the README, About and release notes.
+- **Unofficial API:** the app uses MG's API unofficially and mimics MG's client. See R1.
+- **Sideloaded builds** are unsigned on GitHub and signed on each user's device by their own Apple ID.
+  - Users should check the `.sha256` published with each release.
+  - INSTALL.md says to download only from this repository's Releases page.

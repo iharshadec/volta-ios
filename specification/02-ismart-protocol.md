@@ -512,7 +512,9 @@ enum ISmartError: Error {
 **Keychain**
 - All items `kSecClassGenericPassword`, service `org.volta.secure`, accessible
   `kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly` (not backed up, not migrated).
-- Shared access group so the widget and intents extensions can read the session.
+- The app's default access group only. The widget extension never reads the Keychain, and App Intents run in the
+  app process, so no Keychain sharing entitlement is needed. That entitlement is not available with free signing
+  anyway (D12).
 
 | Account | Contents |
 |---|---|

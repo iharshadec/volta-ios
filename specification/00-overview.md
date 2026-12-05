@@ -47,7 +47,10 @@ Jetpack Compose, Apache-2.0). This specification was written against the Android
 - An MG EV with an i-SMART **owner** account (India). Shared accounts get no battery data.
 - **Multi-factor login turned off** in the MG app. Volta cannot receive MG's SMS code.
 - **iPhone on iOS 17 or later** (decision D1).
-- Optional: a Google Maps Platform key, for trip planning.
+- A free Apple ID and a Windows PC or Mac running **AltStore** or **Sideloadly**, to install the app (decision D11).
+  Volta is not on the App Store.
+- A Google Maps Platform key, for trip planning and the map. It stays inside Google's free monthly usage when capped
+  as `docs/GOOGLE-API-KEY.md` describes.
 
 ---
 
@@ -61,6 +64,9 @@ Jetpack Compose, Apache-2.0). This specification was written against the Android
 - **G4.** Pure logic in Swift packages with ported unit tests. Platform code stays thin.
 
 ### Non-goals (v1.0)
+- **The App Store and TestFlight.** Volta is built on GitHub Actions and sideloaded (decisions D11, D12).
+- **Anything that costs money:** the paid Apple Developer Program, paid CI, a bundled Google key.
+- **CarPlay.** It needs a paid developer account and Apple's approval.
 - A companion server or push notifications from a backend.
 - iPad, Mac, Apple Watch or visionOS apps. The UI is iPhone-only; it must not crash on iPad, but it is not optimised
   for it.
@@ -92,7 +98,7 @@ Rating: **D** direct · **P** partial/workaround · **N** not possible · **+** 
 | F12 | Energy: sessions, home tariff slabs, public prices, monthly chart | ✓ | ✓ | D | [03 §3.8](03-domain-and-planner.md#38-energy-accounting) |
 | F13 | Settings (all pages) | ✓ | ✓ (+ Erase all data) | D+ | [06 §6.2.7](06-ui-and-design-system.md#627-settings) |
 | F14 | Background car checks every 15/30 min | WorkManager | `BGAppRefreshTask`, **cadence not guaranteed** | **P** | [07 §7.1](07-platform-integrations.md#71-background-refresh) |
-| F15 | Parked alerts (unlocked, open, windows, left on, lights, tyre, 12 V, low) | ✓ | ✓ (timing best effort) | P | [07 §7.2](07-platform-integrations.md#72-alerts) |
+| F15 | Parked alerts (unlocked, open, windows, left on, lights, tyre, 12 V, low) | ✓ | ✓ (timing best effort; normal priority, because Time Sensitive needs a paid account) | P | [07 §7.2](07-platform-integrations.md#72-alerts) |
 | F16 | Anti-theft "car moved" and "driving fast" | ✓ (~15 min) | best effort only | **P** | [07 §7.2](07-platform-integrations.md#72-alerts) |
 | F17 | Pre-trip, by-morning, trend, range watch, battery care alerts | ✓ | ✓ (pre-trip uses a reliable local notification) | P | [07 §7.2](07-platform-integrations.md#72-alerts) |
 | F18 | Left-car detection | Bluetooth ACL disconnect | parked-car exit region + CarPlay disconnect + CoreMotion | **N → replaced** | [07 §7.7](07-platform-integrations.md#77-left-car-detection) |
@@ -100,11 +106,11 @@ Rating: **D** direct · **P** partial/workaround · **N** not possible · **+** 
 | F20 | Cooling progress | 60 s notification | **Live Activity** with countdown | D+ | [07 §7.3](07-platform-integrations.md#73-smart-pre-cool) |
 | F21 | On-device AI weekly note | Gemini Nano | Apple Foundation Models (iOS 26+, optional) | P | [07 §7.3](07-platform-integrations.md#narrator-on-device-text) |
 | F22 | Exicom Spin home charger over BLE | ✓ (MAC) | ✓ (CoreBluetooth UUID) | D | [07 §7.5](07-platform-integrations.md#75-exicom-spin-home-charger-ble) |
-| F23 | Home-screen widgets | small, medium | small, medium + Lock Screen | D+ | [07 §7.8](07-platform-integrations.md#78-widgets-widgetkit) |
+| F23 | Home-screen widgets | small, medium | small, medium + Lock Screen (**the M0 spike must confirm that App Groups work with free signing**) | D+ / P | [07 §7.8](07-platform-integrations.md#78-widgets-widgetkit) |
 | F24 | Shortcuts / routines | launcher shortcuts, Samsung Routines | Home-screen quick actions, App Intents, Siri, Shortcuts, Action button | D+ | [07 §7.6](07-platform-integrations.md#76-quick-actions-app-intents-and-shortcuts) |
-| F25 | In-car app | Android Auto (POI) | **CarPlay, if Apple grants the EV Charging entitlement** | P (M6) | [07 §7.9](07-platform-integrations.md#79-carplay-android-auto-equivalent) |
+| F25 | In-car app | Android Auto (POI) | **Not in v1:** CarPlay needs a paid account and Apple's approval | N | [07 §7.9](07-platform-integrations.md#79-carplay-android-auto-equivalent) |
 | F26 | Battery-optimisation nudge | ✓ | — (no equivalent; replaced by an explainer) | N | [06](06-ui-and-design-system.md) |
-| F27 | Distribution | APK on GitHub Releases | App Store / TestFlight | P | [09](09-quality-and-delivery.md) |
+| F27 | Distribution | APK on GitHub Releases | **Unsigned IPA on GitHub Releases**, sideloaded with AltStore or Sideloadly and a free Apple ID; re-signed every 7 days | P | [09 §9.3](09-quality-and-delivery.md#93-release-and-installation) |
 
 ---
 

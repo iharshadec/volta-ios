@@ -331,7 +331,7 @@ Up to 3 iterations, one per remaining window:
 | ARRIVED / AT_STOP | 400 m |
 | LEFT_STOP | 1000 m |
 | CHARGING_POLL | 3 min |
-| PROJECTED_POLL (CarPlay) | 2 min |
+| PROJECTED_POLL (in-car; unused in v1 because there is no CarPlay) | 2 min |
 | NUDGE_MIN | 50 m |
 | OCCUPANCY_LEAD | 35 min |
 | GUARD_STEP | 3 % |

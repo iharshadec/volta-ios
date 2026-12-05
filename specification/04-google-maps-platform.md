@@ -3,8 +3,9 @@
 > Source of truth: `core/maps/`, `app/.../data/maps/GoogleMapsClient.kt`, `PlanRepository.kt`, `Corridors.kt`,
 > `data/weather/WeatherClient.kt` in volta-android.
 
-Volta has **no key of its own for the data APIs**. The user brings a Google Maps Platform key, which is checked and
-then stored in the Keychain (`google.maps_key`). Every call reads the key at call time, so a new key works
+Volta has **no key of its own**, for data or for the map (D12). The user brings one Google Maps Platform key, which is
+checked and then stored in the Keychain (`google.maps_key`). The same key drives the data REST calls and the Maps SDK
+map. Every call reads the key at call time, so a new key works
 immediately. With no key → `MapsError.missingKey("No Google Maps key. Add one in Settings → Google Maps key.")`.
 
 All calls are plain REST over `URLSession`, in the `VoltaMaps` package target. The Google Places or Routes iOS SDKs
@@ -25,8 +26,14 @@ are **not** used for data: REST keeps field masks, and therefore cost, identical
 - The legacy Elevation GET also passes `&key=`.
 - The widget and intents extensions have different bundle IDs. **Only the main app calls Google**, so a key
   restricted to the main bundle ID is enough. The extensions never call Google.
-- `docs/GOOGLE-API-KEY.md` must be rewritten for iOS: step 5 becomes *Application restrictions → iOS apps → add
-  bundle ID `<final bundle id>`*.
+- **The bundle ID differs per install.** AltStore and Sideloadly rewrite it with the signer's team ID (D11).
+  - The key screen therefore shows the **actual** `Bundle.main.bundleIdentifier`, with a copy button.
+  - The user enters that ID in Cloud Console.
+  - If they later re-install with a different tool or Apple ID, the ID changes. The key check then reports
+    `appNotAllowed` with the new ID to add.
+- `docs/GOOGLE-API-KEY.md` must be rewritten for iOS:
+  - Step 3 also enables **Maps SDK for iOS**, which has no usage charge.
+  - Step 5 becomes *Application restrictions → iOS apps → add the bundle ID shown on Volta's key screen*.
 
 ---
 
@@ -227,7 +234,7 @@ Field masks are kept minimal, to stay in the cheapest SKUs. Text Search along th
 - In-memory cache: 15 min per `"%.2f,%.2f"` key (≈ 1 km).
 - Used only by the cabin model and smart pre-cool, **not** by the energy model.
 - **Privacy:** this is a third service that receives coarse location. Android's PRIVACY.md omits it; the iOS privacy
-  doc and App Store privacy label **must list it**.
+  doc **must list it**.
 
 ---
 
@@ -240,13 +247,18 @@ Field masks are kept minimal, to stay in the cheapest SKUs. Text Search along th
 - MapKit would put the app at risk of breaching them.
 - It also matches Android, which uses Google Maps Compose.
 
-**The SDK key**
-- Like Android's release APK, the app bundles **one SDK key for map display only**.
-- It is restricted to **Maps SDK for iOS** and to the app's bundle ID.
-- It is injected at build time from `Config/Secrets.xcconfig` (git-ignored; `Secrets.example.xcconfig` is committed).
-- When the key is absent (local builds), the map area shows *"Map not included in this build"* and everything else
-  still works. This mirrors Android's `HAS_MAP_KEY`.
-- The user's own key is still used for all data calls (§4.3).
+**The SDK key: the user's own key** (differs from Android, which bundles a display key in the APK)
+- At launch, and whenever the key changes, call `GMSServices.provideAPIKey(userKey)`.
+  - The SDK accepts the key only once per process. A key change therefore takes effect on the next launch, and the
+    key screen says *"The map uses the new key after you reopen Volta."*
+- The key must have **Maps SDK for iOS** enabled.
+  - The key check (§4.2) cannot probe the SDK over REST.
+  - Instead, the first map load watches for a key failure (the SDK logs an authorization failure and shows a blank
+    map).
+  - On failure, it shows *"The map needs Maps SDK for iOS enabled on your key"* with a link to the key guide.
+- With no key saved, the map area shows *"Add your Google key to see the map"*. Everything else still works.
+- **Why not bundle a key:** a sideloaded app has a different bundle ID per user, so a bundle-restricted shared key
+  cannot work. An unrestricted shared key in a public repo would be abused.
 
 **Rendering**
 - Style: `GMSMapStyle(jsonString:)` with Android's `map_dark.json`, copied verbatim into `Resources/map_dark.json`:

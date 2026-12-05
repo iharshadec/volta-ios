@@ -8,6 +8,14 @@ The spec was derived from a full read of the Android source at **v0.1.8 (version
 differ, the reason and the iOS choice are stated in place. Every chapter starts by naming the Android files it
 specifies, so behaviour can always be checked against the source.
 
+**Delivery model (owner decisions):**
+- **Zero cost.**
+- **No App Store.**
+- **Built entirely on GitHub Actions** from this public repo, as an unsigned `.ipa`.
+- Installed by sideloading with AltStore or Sideloadly and a free Apple ID.
+- See decisions D11 and D12 in [01](01-architecture.md#12-technology-decisions) and installation in
+  [09 §9.3](09-quality-and-delivery.md#93-release-and-installation).
+
 ## How to read it
 
 | Reader | Read these chapters |
@@ -28,7 +36,7 @@ specifies, so behaviour can always be checked against the source.
 | 04 | [Google Maps Platform](04-google-maps-platform.md) | key restriction on iOS, key check, every endpoint with field masks, caching, corridors, weather, map rendering |
 | 05 | [Persistence](05-persistence.md) | Keychain, UserDefaults keys, GRDB schema, data lifecycle |
 | 06 | [UI & design system](06-ui-and-design-system.md) | navigation, every screen with copy, colours, type, motion, components, car art, voice, accessibility |
-| 07 | [Platform integrations](07-platform-integrations.md) | background refresh, alerts, notifications, smart pre-cool, live trip and Live Activities, Spin BLE, quick actions and App Intents, left-car detection, widgets, CarPlay, permissions |
+| 07 | [Platform integrations](07-platform-integrations.md) | background refresh, alerts, notifications, smart pre-cool, live trip and Live Activities, Spin BLE, quick actions and App Intents, left-car detection, widgets, permissions (CarPlay deferred) |
 | 08 | [Security & privacy](08-security-and-privacy.md) | threat model, invariants, logging, privacy label, licences |
 | 09 | [Quality & delivery](09-quality-and-delivery.md) | test strategy, tests to port, CI, release, definition of done |
 | 10 | [Roadmap](10-roadmap.md) | milestones M0–M6 with exit criteria and effort |

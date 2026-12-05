@@ -23,7 +23,7 @@ Feasibility key: **D** direct · **P** partial/workaround · **N** not possible.
   `WidgetCenter.reloadAllTimelines()` + Live Activity update.
 - **Background refresh only** also runs `SmartAlerts.evaluate`, `RangeWatch.evaluate`, `BatteryCare.record/tip`.
 - **No command is ever sent without an on-screen confirmation plus `LAContext` authentication.** This applies to
-  notifications, widgets, Siri, Shortcuts, Live Activities and CarPlay.
+  notifications, widgets, Siri, Shortcuts and Live Activities.
 
 These are implemented in `VoltaServices` (a Swift package target). Pure decision functions sit there and are unit
 tested. Trigger glue lives in the app target.
@@ -52,11 +52,11 @@ happens after a force-quit. **Volta iOS must not promise a 15/30-minute cadence.
 
 | Check-in | Primary trigger | Fallback |
 |---|---|---|
-| left-car-soon (+2 min) | A wake event (region exit, CarPlay disconnect) runs the check **immediately**, inside `beginBackgroundTask`, waiting ≤ 25 s for the car to report | BG refresh |
+| left-car-soon (+2 min) | A wake event (parked-car region exit, CoreMotion automotive → walking) runs the check **immediately**, inside `beginBackgroundTask`, waiting ≤ 25 s for the car to report | BG refresh |
 | left-car-later (+delay+1) | `BGAppRefreshTask` with `earliestBeginDate` | — |
 | charge-done | `BGAppRefreshTask` at the ETA + 2 min | a **local notification** at the ETA: *"Charging should be done — tap to check"* |
 | pre-trip (T−45) | **local notification** `UNCalendarNotificationTrigger` (reliable) plus BG refresh at T−50 | — |
-| driving (+10) | only while a background location or CarPlay session is alive | — |
+| driving (+10) | only while a background location session (live trip) is alive | — |
 
 **Settings → Alerts (iOS copy):** *"iPhone decides how often Volta can check your car in the background — usually a
 few times an hour while you use your phone, less at night. Alerts are fastest while a trip is running or the app is
@@ -149,9 +149,9 @@ Each fires once and re-arms when its condition clears.
 
 | Android channel | iOS | Sound | `threadIdentifier` |
 |---|---|---|---|
-| `act_v2` Act now (HIGH) | `interruptionLevel = .timeSensitive` (**Time Sensitive entitlement**) | `alert_act.wav` | `act` |
+| `act_v2` Act now (HIGH) | `interruptionLevel = .active`. `.timeSensitive` needs a paid account (D12), so Act-now alerts do **not** break through Focus. Settings → Alerts explains how to allow Volta in a Focus | `alert_act.wav` | `act` |
 | `alerts_v2` Car & trip | `.active` | `alert_check.wav` | `alerts` |
-| `precool` | `.timeSensitive` | `alert_check.wav` | `precool` |
+| `precool` | `.active` | `alert_check.wav` | `precool` |
 | `health` Tips and trends | `.passive`, no sound | — | `health` |
 | `trip` Live trip (ongoing) | **Live Activity** (§7.4), not a notification | — | — |
 
@@ -273,7 +273,6 @@ Driven by location updates, throttled to the tick interval:
 | Condition | Interval |
 |---|---|
 | default | `tripPollIntervalMinutes` (5, min 5) |
-| CarPlay connected | 2 min |
 | charging at a stop | 3 min |
 
 **Between ticks:** a "nudge" (advance the position and the SoC estimate) whenever the phone moves more than 50 m, at
@@ -436,9 +435,11 @@ and the car session ending. **None of the Bluetooth part is available on iOS (N)
 **iOS replacement:** combine the signals; deduplicate within 10 min.
 1. **Parked-car exit region (primary).** When a reading shows the car parked with a GPS fix, monitor an **exit region
    of 120 m** around it (`CLMonitor` condition `parked-car-exit`). Walking away wakes the app.
-2. **CarPlay disconnect:** `CPTemplateApplicationSceneDelegate.didDisconnect` (needs the CarPlay entitlement, §7.9).
-3. **Audio route change** away from `.carAudio` / `.bluetoothHFP`. Only while the app is already running (trip, CarPlay).
-4. **CoreMotion automotive → walking** transition, read at any wake point via `queryActivityStarting`.
+2. **Audio route change** away from `.carAudio` / `.bluetoothHFP`. Only while the app is already running (live
+   trip).
+3. **CoreMotion automotive → walking** transition, read at any wake point via `queryActivityStarting`.
+
+CarPlay disconnect is not available (no CarPlay in v1, §7.9).
 
 **`leftCar()`**
 - Runs the "soon" check immediately: doors, lights, already unlocked (waits up to 25 s for a reading).
@@ -455,6 +456,9 @@ and the car session ending. **None of the Bluetooth part is available on iOS (N)
 | `accessoryCircular` **[iOS]** | SoC gauge |
 | `accessoryRectangular` **[iOS]** | "157 km · 65 % · read 3:12 pm" |
 
+- **Free signing:** widgets depend on an App Group shared with the extension. **The M0 spike must confirm that App
+  Groups survive sideloading** with a free Apple ID (D11). If they don't, the widget extension is removed and v1 ships
+  without widgets. Nothing else depends on it.
 - **Data:** read `last_status.json` and settings from the App Group. **The widget never calls MG.**
 - **Reload:** the app calls `WidgetCenter.shared.reloadAllTimelines()` after every reading. Timeline policy `.never`.
 - **Buttons are `Link`s to `volta://action/...`.** They are **not** `Button(intent:)`, because interactive widget
@@ -466,9 +470,14 @@ and the car session ending. **None of the Bluetooth part is available on iOS (N)
 
 ## 7.9 CarPlay (Android Auto equivalent)
 
-**Rating P. It requires Apple to grant a CarPlay entitlement, so it ships in a later milestone (M6).**
+**Not in v1 (rating N under D12).**
+- CarPlay apps need a CarPlay entitlement, which Apple grants only to paid developer accounts, on request.
+- Free sideload signing cannot carry it.
+- The design below is kept for reference, in case the project ever moves to a paid account. Nothing in v1 depends on
+  it. In particular, left-car detection works without it (§7.7).
 
-- **Entitlement:** request **EV Charging** (`com.apple.developer.carplay-charging`). The fallback is Driving Task.
+- **Entitlement (future):** request **EV Charging** (`com.apple.developer.carplay-charging`). The fallback is
+  Driving Task.
 - **Scope: read and guide only, no car commands** (same as Android).
 
 | Android Auto screen | CarPlay template |
@@ -494,11 +503,11 @@ and the car session ending. **None of the Bluetooth part is available on iOS (N)
 | Location When In Use | origin for planning, "near me" | first plan |
 | Location **Always** | regions (pre-cool, left-car), live trip, owner-away | enabling smart pre-cool or starting a trip; explained first |
 | Motion & Fitness | walking and automotive detection | enabling pre-cool (optional) |
-| Notifications (+ Time Sensitive) | alerts | after first sign-in, with an explainer |
+| Notifications | alerts | after first sign-in, with an explainer |
 | Bluetooth | Spin charger | "Find my home charger" |
 | Face ID | command confirmation | first command |
 | Background modes | `location`, `fetch`, `remote-notification` *(no)* | — |
-| Entitlements | App Groups, Keychain Sharing, Time Sensitive Notifications, CarPlay (M6) | — |
+| Entitlements | **App Groups only**, to be verified with free signing in M0. Time Sensitive, Keychain Sharing and CarPlay are deliberately not used (D12) | — |
 | `BGTaskSchedulerPermittedIdentifiers` | `org.volta.refresh`, `org.volta.checkin` | — |
 | `NSSupportsLiveActivities` | trip and cooling | — |
 | `LSApplicationQueriesSchemes` | `comgooglemaps` | — |

@@ -40,15 +40,27 @@ Carried over from Android `docs/ARCHITECTURE.md` and adapted to iOS:
 | D8 | Tests | **Swift Testing** for units; XCTest for UI tests; `swift-snapshot-testing` for screens | |
 | D9 | Lint and format | SwiftLint + SwiftFormat | Equivalent of detekt + spotless/ktlint |
 | D10 | Third-party dependencies | GRDB, swift-collections, GoogleMaps; tests only: swift-snapshot-testing | Each needs a written justification in the PR that adds it |
+| D11 | Distribution | **Unsigned `.ipa` built on GitHub Actions**, attached to GitHub Releases. Users install it with **AltStore** or **Sideloadly** (both run on Windows) and a **free Apple ID** | Zero cost; no Mac needed by the owner; no App Store |
+| D12 | Cost | **Zero.** Public repo, so macOS runners are free. No paid Apple Developer Program. No bundled Google key: the user's own key is used for everything, within Google's free usage | Owner requirement |
 
-**Bundle identifiers.** These are placeholders until open question OQ1 is resolved:
+### What free signing means for the design
+
+| Constraint | Consequence |
+|---|---|
+| Apps expire after 7 days and must be re-signed | AltStore refreshes in the background when the phone and the PC are on the same Wi-Fi. All data survives a refresh, because it is the same app, re-signed |
+| At most 3 sideloaded apps per device; 10 App IDs per 7 days | Volta uses only **2** App IDs: the app and the widget extension. No more extensions may be added without a good reason |
+| **No** CarPlay, Time Sensitive notifications, push, iCloud or Associated Domains | CarPlay is out of v1. Alerts use the `.active` interruption level. No server push |
+| The sideloading tool **rewrites the bundle ID** (it appends the signer's team ID) | Never hard-code the bundle ID at runtime: always read `Bundle.main.bundleIdentifier`. The App Group ID is derived from it at runtime, via an Info.plist key that the signing tool also rewrites |
+| App Groups with free signing: AltStore says it supports them, but this is **unverified** | **The M0 spike must verify it.** Without App Groups, widgets are dropped and the app keeps its data in its own container |
+| Keychain sharing between targets is not needed | Only the app process reads the Keychain. The widget reads only the App Group snapshot. No `keychain-access-groups` entitlement is required |
+
+**Bundle identifiers** (base values before the sideloading tool rewrites them):
 
 | Target | Identifier |
 |---|---|
 | App | `org.volta.app` |
 | Widgets extension | `org.volta.app.widgets` |
 | App Group | `group.org.volta.app` |
-| Keychain access group | `$(AppIdentifierPrefix)org.volta.app.shared` |
 
 ---
 
@@ -58,7 +70,7 @@ Carried over from Android `docs/ARCHITECTURE.md` and adapted to iOS:
                          ┌───────────────────────────┐
                          │         Volta (app)        │  SwiftUI features, composition root,
                          │                            │  BG tasks, regions, notifications,
-                         │                            │  App Intents, CarPlay scene
+                         │                            │  App Intents               
                          └───┬─────────┬──────────┬───┘
                              │         │          │
           ┌──────────────────┘         │          └─────────────────┐
@@ -119,7 +131,7 @@ Carried over from Android `docs/ARCHITECTURE.md` and adapted to iOS:
 | `:feature:onboarding` | `App/Features/Onboarding` |
 | `app/service/*`, `data/charger` | `VoltaServices` + `App/Background` |
 | `app/widget` | `Extensions/VoltaWidgets` |
-| `app/car` (Android Auto) | `App/CarPlay` (M6) |
+| `app/car` (Android Auto) | — not in v1 (CarPlay needs a paid account; [07 §7.9](07-platform-integrations.md#79-carplay-android-auto-equivalent)) |
 
 ---
 
@@ -136,10 +148,8 @@ volta-ios/
 ├── .swiftlint.yml  .swiftformat  .gitleaks.toml  .editorconfig  .gitignore
 │
 ├── Config/
-│   ├── Base.xcconfig              # bundle ids, deployment target, Swift settings
-│   ├── Debug.xcconfig  Release.xcconfig
-│   ├── Secrets.example.xcconfig   # GOOGLE_MAPS_SDK_KEY = (committed template)
-│   └── Secrets.xcconfig           # git-ignored; CI writes it from secrets
+│   ├── Base.xcconfig              # bundle ids, deployment target, Swift settings, MARKETING_VERSION
+│   └── Debug.xcconfig  Release.xcconfig   # no secrets anywhere: the user enters the Google key in the app
 │
 ├── App/                           # "Volta" iOS app target
 │   ├── VoltaApp.swift             # @main, scene setup, AppDelegate adaptor
@@ -171,7 +181,6 @@ volta-ios/
 │   │   └── NotificationRouter.swift  # categories, actions, deep links
 │   ├── LiveActivities/            # starts and updates TripActivity, CoolingActivity
 │   ├── Intents/                   # App Intents + AppShortcutsProvider
-│   ├── CarPlay/                   # CPTemplateApplicationSceneDelegate, templates (M6)
 │   ├── Resources/
 │   │   ├── Assets.xcassets        # app icon, colours (Colors), accent
 │   │   ├── CarArt.xcassets        # car photos, 360° frames, top-down layers, splash layers
@@ -231,12 +240,13 @@ volta-ios/
 │
 ├── docs/
 │   ├── ARCHITECTURE.md            # a short living version of this chapter
-│   ├── BUILD.md                   # Xcode version, `brew bundle`, `xcodegen`, secrets
+│   ├── INSTALL.md                 # download the IPA, install with AltStore or Sideloadly, 7-day refresh
+│   ├── BUILD.md                   # how CI builds; optional local build on a Mac (`brew bundle`, `xcodegen`)
 │   ├── GOOGLE-API-KEY.md          # iOS version: restrict to iOS apps → bundle id
-│   └── PRIVACY.md                 # iOS version, incl. Open-Meteo, App Store privacy label
+│   └── PRIVACY.md                 # iOS version, incl. Open-Meteo and the privacy manifest
 │
 ├── scripts/
-│   ├── bootstrap.sh               # brew bundle, xcodegen generate, copy Secrets template
+│   ├── bootstrap.sh               # (optional local Mac build) brew bundle, xcodegen generate
 │   └── import-android-assets.sh   # copy/convert car art, sounds, font, map style, vectors
 ├── Brewfile                       # xcodegen, swiftlint, swiftformat, gitleaks
 │
@@ -278,7 +288,7 @@ VoltaApp (@main)
 - **State streams.** Repositories expose `AsyncStream`s or `@Observable` state. GRDB `ValueObservation` drives lists.
 - **The reading pipeline** ([07 §7.0](07-platform-integrations.md#70-facts-that-do-not-change)) runs inside
   `ISmartRepository.refresh()`. It is the **single** entry point for car reads, whether from the foreground, a
-  background task, a live trip or CarPlay.
+  background task or a live trip.
 
 ### Process model
 

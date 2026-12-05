@@ -28,7 +28,7 @@
 | `core/domain` | `CheckAndSaveMapsKeyUseCaseTest`, `ObserveStartDestinationUseCaseTest` |
 | `core/data` | `SecretMapsKeyRepositoryTest` |
 | `feature/onboarding` | `ControlPinViewModelTest`, `MapsKeyViewModelTest`, `MaskKeyTest`, `SignInViewModelTest` |
-| `app` | `CarModelsTest` (CarPlay model mapping), `ChargeTrackerTest`, `CarIdentityTest`, `IsDrivingTest`, `SignInErrorMappingTest`, `CarWarningCodesTest`, `JourneyTest`, `PlanUiStateTest` |
+| `app` | `CarModelsTest` (in-car model mapping; only if CarPlay is ever added), `ChargeTrackerTest`, `CarIdentityTest`, `IsDrivingTest`, `SignInErrorMappingTest`, `CarWarningCodesTest`, `JourneyTest`, `PlanUiStateTest` |
 
 ### Manual test matrix (before each release)
 - **Cars:** Windsor (required); others if testers are available. Use the `car_report` issue template.
@@ -50,33 +50,58 @@ Runs on pushes to `main` and on PRs, with concurrency cancel.
 | `gitleaks` | ubuntu-latest | `gitleaks/gitleaks-action@v2`, full history (same as Android) |
 
 - Xcode version pinned via `xcodes` / `maxim-lobanov/setup-xcode`.
-- `Secrets.xcconfig` is written with an **empty** Maps SDK key in CI; the app falls back to "Map not included in this
-  build".
+- **No secrets are needed for any build.** There is no signing certificate and no bundled key.
+- **Cost:** the repo is public, so GitHub-hosted macOS runners are free with unlimited minutes (D12). If the repo ever
+  becomes private, macOS minutes count 10× against the 2,000 free minutes, which is about 200 Mac minutes a month.
+  CI would then have to shrink, for example to package tests on Linux only.
+- **Every push to `main`** also uploads an unsigned `Volta.ipa` as a workflow artifact (kept 14 days), so the latest
+  build can be installed without waiting for a release.
 - Dependabot: weekly, for `swift` and `github-actions`.
 
-## 9.3 Release (`.github/workflows/release.yml`)
+## 9.3 Release and installation
 
-Triggered by a `v*` tag:
+The owner does not compile anything locally. **GitHub Actions builds everything** (D11, D12).
+
+### Release workflow (`.github/workflows/release.yml`)
+Triggered by a `v*` tag, or manually with `workflow_dispatch`:
 1. Check that the tag equals `v$(MARKETING_VERSION)` from `Config/Base.xcconfig`.
 2. Run the package tests.
-3. Import the distribution certificate and provisioning profiles from base64 secrets into a temporary keychain:
-   - `IOS_DIST_CERT_P12`
-   - `IOS_DIST_CERT_PASSWORD`
-   - `IOS_PROFILE_APP`
-   - `IOS_PROFILE_WIDGETS`
-4. Write `Secrets.xcconfig` with `GOOGLE_MAPS_SDK_KEY`.
-5. `xcodebuild archive` → `-exportArchive` (App Store).
-6. Upload to **TestFlight** with an App Store Connect API key (`ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_P8`), via
-   `xcrun altool`/`notarytool`-equivalent or fastlane `pilot`.
-7. Create a GitHub release with notes, the bundle ID (for users restricting their Google key) and the dSYM zip.
+3. `xcodegen generate`.
+4. Build the app for a device, unsigned:
+
+   ```
+   xcodebuild -scheme Volta -configuration Release -sdk iphoneos \
+     -destination 'generic/platform=iOS' -derivedDataPath build \
+     CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
+   ```
+
+5. Package it: `mkdir Payload && cp -R build/Build/Products/Release-iphoneos/Volta.app Payload/ && zip -qry
+   Volta.ipa Payload`. The widget extension is embedded in `Volta.app/PlugIns`.
+6. `shasum -a 256 Volta.ipa > Volta.ipa.sha256`.
+7. `gh release create` with `Volta.ipa`, `Volta.ipa.sha256`, the dSYMs zip, and release notes that link to
+   `docs/INSTALL.md` and `docs/GOOGLE-API-KEY.md`.
+
+### Installing on an iPhone (`docs/INSTALL.md`)
+Zero cost; Windows works.
+
+| Step | AltStore (recommended) | Sideloadly |
+|---|---|---|
+| 1 | Install **iTunes** and **iCloud** for Windows (the non-Microsoft-Store versions), then **AltServer** | Install iTunes + iCloud, then **Sideloadly** |
+| 2 | Connect the iPhone by USB once, install AltStore onto it with your free Apple ID | Connect by USB |
+| 3 | Download `Volta.ipa` from GitHub Releases on the phone and open it in AltStore | Drag `Volta.ipa` into Sideloadly, enter your Apple ID, Start |
+| 4 | On the iPhone: Settings → General → VPN & Device Management → trust your Apple ID; turn on **Developer Mode** (Settings → Privacy & Security) | same |
+| Refresh | Automatic, every few days, while AltServer runs on the PC on the same Wi-Fi | Reinstall at least every 7 days; data is kept |
+
+**Updates:** install the newer `.ipa` over the existing app with the same tool and Apple ID. Data is kept.
+
+**Warning in INSTALL.md:** using a different Apple ID or tool changes the bundle ID. That installs a second copy with
+empty data, and the Google key's iOS-app restriction must be updated ([04 §4.1](04-google-maps-platform.md#41-key-restriction-on-ios-differs-from-android)).
 
 **Versioning:**
 - `MARKETING_VERSION` is SemVer, starting at `0.1.0`.
 - `CURRENT_PROJECT_VERSION` = the CI run number.
 
-**Distribution:**
-- TestFlight (external testers) for beta. App Store for 1.0, subject to R2.
-- Sideloading an IPA like Android's APK is not a general option.
+**Not used:** the App Store, TestFlight, the paid Apple Developer Program, or any signing secrets.
 
 ## 9.4 Definition of done (per feature PR)
 

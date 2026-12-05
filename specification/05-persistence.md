@@ -5,7 +5,7 @@
 
 | Android | iOS | Location |
 |---|---|---|
-| Keystore + SharedPreferences `secure` | **Keychain** | shared access group |
+| Keystore + SharedPreferences `secure` | **Keychain** | app's default access group (app process only) |
 | DataStore `settings`, `setup` | **UserDefaults** (suite = App Group) | App Group |
 | SharedPreferences `car`, `charger_feedback`, `drives` | UserDefaults (App Group) | App Group |
 | Room `volta.db` (v3) | **GRDB** (SQLite) | App Group `Library/Application Support/volta.sqlite` |
