@@ -1,0 +1,308 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "C63527D5-E40A-4625-BBF1-1DD8637CF522",
+        "deviceName" : "iPhone 16 Pro",
+        "exportedFileName" : "C692854D-526E-410D-99FF-10E573D0A10A.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "02-signin-filled_0_37AAD7EC-F93B-44A2-B5BD-9C42213C7974.png",
+        "timestamp" : 1796462358.021
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "C63527D5-E40A-4625-BBF1-1DD8637CF522",
+        "deviceName" : "iPhone 16 Pro",
+        "exportedFileName" : "A295040E-C585-44BE-8758-4D5A064587EA.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "01-signin_0_F8D84310-55DC-4066-A9C2-53973F9F0410.png",
+        "timestamp" : 1796462314.387
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "C3904BA2-4991-4DDB-9E45-41B4ECD9719C",
+        "deviceName" : "iPhone SE (3rd generation)",
+        "exportedFileName" : "4E879C0F-B3C7-4F40-9CCE-0B1EE7AFF2F8.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "02-signin-filled_0_43DA20AA-5A60-4865-8D61-78D445A2F119.png",
+        "timestamp" : 1796462368.048
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "C3904BA2-4991-4DDB-9E45-41B4ECD9719C",
+        "deviceName" : "iPhone SE (3rd generation)",
+        "exportedFileName" : "43ECD668-F9CB-4FFE-A965-3F23009854BF.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "01-signin_0_0F78DD10-BD79-469C-B1C2-199E942762C7.png",
+        "timestamp" : 1796462326.052
+      }
+    ],
+    "testIdentifier" : "VoltaUITests/test01SignInValidation()",
+    "testIdentifierURL" : "test://com.apple.xcode/Volta/VoltaUITests/VoltaUITests/test01SignInValidation"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "C63527D5-E40A-4625-BBF1-1DD8637CF522",
+        "deviceName" : "iPhone 16 Pro",
+        "exportedFileName" : "0E32927B-8E6D-45D6-8052-826DFEC7B45C.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "04-dashboard-status_0_9D1925BE-E5CD-4BAC-8FFB-9461D79AA9F7.png",
+        "timestamp" : 1796462513.546
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "C63527D5-E40A-4625-BBF1-1DD8637CF522",
+        "deviceName" : "iPhone 16 Pro",
+        "exportedFileName" : "D25D031D-53F2-466D-A5C2-BC4458357566.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "03-dashboard_0_E83DE083-E7ED-49AA-B509-201BA49F3A97.png",
+        "timestamp" : 1796462505.307
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "C3904BA2-4991-4DDB-9E45-41B4ECD9719C",
+        "deviceName" : "iPhone SE (3rd generation)",
+        "exportedFileName" : "CEE66C1E-D3FA-4966-8D82-2886899ECB28.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "04-dashboard-status_0_3D817348-251B-4CB0-8352-C997A60DDDD4.png",
+        "timestamp" : 1796462513.896
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "C3904BA2-4991-4DDB-9E45-41B4ECD9719C",
+        "deviceName" : "iPhone SE (3rd generation)",
+        "exportedFileName" : "DC22E795-AFDF-4598-A678-2BC15E8DBF89.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "03-dashboard_0_D87F8444-E511-4FED-B045-34078158C57E.png",
+        "timestamp" : 1796462504.775
+      }
+    ],
+    "testIdentifier" : "VoltaUITests/test02SignInShowsDashboard()",
+    "testIdentifierURL" : "test://com.apple.xcode/Volta/VoltaUITests/VoltaUITests/test02SignInShowsDashboard"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "C63527D5-E40A-4625-BBF1-1DD8637CF522",
+        "deviceName" : "iPhone 16 Pro",
+        "exportedFileName" : "427EB537-A6AB-48FA-B56E-59520F2E597E.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "05-signin-rejected_0_33BDF038-2BDA-4111-A857-B15434194309.png",
+        "timestamp" : 1796462602.155
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "C3904BA2-4991-4DDB-9E45-41B4ECD9719C",
+        "deviceName" : "iPhone SE (3rd generation)",
+        "exportedFileName" : "3C4A2434-090D-49FC-A05D-6A91318DBC16.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "05-signin-rejected_0_D536C835-E107-439A-90A1-D3E2D46ABFE1.png",
+        "timestamp" : 1796462596.788
+      }
+    ],
+    "testIdentifier" : "VoltaUITests/test03WrongPasswordIsNotRetried()",
+    "testIdentifierURL" : "test://com.apple.xcode/Volta/VoltaUITests/VoltaUITests/test03WrongPasswordIsNotRetried"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "C63527D5-E40A-4625-BBF1-1DD8637CF522",
+        "deviceName" : "iPhone 16 Pro",
+        "exportedFileName" : "820F504B-4BFC-42E8-8A76-65D2BA03A3DD.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "06-signin-mfa_0_672942C4-F6E2-4678-BD48-9CDB635466EE.png",
+        "timestamp" : 1796462668.756
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "C3904BA2-4991-4DDB-9E45-41B4ECD9719C",
+        "deviceName" : "iPhone SE (3rd generation)",
+        "exportedFileName" : "AA3641BF-779C-428E-A2D4-ACE0DE315EC7.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "06-signin-mfa_0_51145F40-0C06-4BFC-A4D9-52FDE894ADA7.png",
+        "timestamp" : 1796462671.529
+      }
+    ],
+    "testIdentifier" : "VoltaUITests/test04MultiFactorExplained()",
+    "testIdentifierURL" : "test://com.apple.xcode/Volta/VoltaUITests/VoltaUITests/test04MultiFactorExplained"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "C63527D5-E40A-4625-BBF1-1DD8637CF522",
+        "deviceName" : "iPhone 16 Pro",
+        "exportedFileName" : "504C57C2-F496-4D0D-AD9F-C01BC6324A9F.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "07-signin-offline_0_F3916C39-E052-4142-8E1F-01095A300E1C.png",
+        "timestamp" : 1796462722.736
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "C3904BA2-4991-4DDB-9E45-41B4ECD9719C",
+        "deviceName" : "iPhone SE (3rd generation)",
+        "exportedFileName" : "B225FBDD-A242-4BB0-939E-806ABB694C45.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "07-signin-offline_0_6BF9C856-CC1C-4A6C-B34D-7B37E4DE3405.png",
+        "timestamp" : 1796462720.322
+      }
+    ],
+    "testIdentifier" : "VoltaUITests/test05Offline()",
+    "testIdentifierURL" : "test://com.apple.xcode/Volta/VoltaUITests/VoltaUITests/test05Offline"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "C63527D5-E40A-4625-BBF1-1DD8637CF522",
+        "deviceName" : "iPhone 16 Pro",
+        "exportedFileName" : "9E0195E3-37A5-42BA-8380-82C4EF60672E.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "09-dashboard-after-lost_0_16402533-CAF2-4CA5-A0AC-49AEDAF2C983.png",
+        "timestamp" : 1796462743.488
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "C63527D5-E40A-4625-BBF1-1DD8637CF522",
+        "deviceName" : "iPhone 16 Pro",
+        "exportedFileName" : "89E38A19-51DB-4AC5-841B-38EFABC0FC42.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "08-connection-lost_0_A7DDF701-FAA1-4065-81C1-8BC434869ED1.png",
+        "timestamp" : 1796462741.44
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "C3904BA2-4991-4DDB-9E45-41B4ECD9719C",
+        "deviceName" : "iPhone SE (3rd generation)",
+        "exportedFileName" : "4FB6E9E3-5FC0-4D6A-9E31-92FAA0E09F25.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "09-dashboard-after-lost_0_A33C4A08-E9DD-4036-88F1-4A63A23386E4.png",
+        "timestamp" : 1796462743.485
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "C3904BA2-4991-4DDB-9E45-41B4ECD9719C",
+        "deviceName" : "iPhone SE (3rd generation)",
+        "exportedFileName" : "1413932C-69A8-4C34-A0CF-BE61D2CF1E52.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "08-connection-lost_0_163D9C80-59A0-4FE5-A162-0A816E316230.png",
+        "timestamp" : 1796462741.443
+      }
+    ],
+    "testIdentifier" : "VoltaUITests/test06ConnectionLostAndKeepShowing()",
+    "testIdentifierURL" : "test://com.apple.xcode/Volta/VoltaUITests/VoltaUITests/test06ConnectionLostAndKeepShowing"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "C63527D5-E40A-4625-BBF1-1DD8637CF522",
+        "deviceName" : "iPhone 16 Pro",
+        "exportedFileName" : "F7259E60-9EF6-41B4-8613-2961CD4B14A9.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "10-throttled_0_EF3983CF-9CE7-4CAB-815D-4D6E22D69AB7.png",
+        "timestamp" : 1796462754.714
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "C3904BA2-4991-4DDB-9E45-41B4ECD9719C",
+        "deviceName" : "iPhone SE (3rd generation)",
+        "exportedFileName" : "F378CFE0-331D-4CD1-9087-E2DCA9BA81F6.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "10-throttled_0_14460E7E-685C-4C5C-ACAD-EC6781F5F29E.png",
+        "timestamp" : 1796462754.317
+      }
+    ],
+    "testIdentifier" : "VoltaUITests/test07Throttled()",
+    "testIdentifierURL" : "test://com.apple.xcode/Volta/VoltaUITests/VoltaUITests/test07Throttled"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "C63527D5-E40A-4625-BBF1-1DD8637CF522",
+        "deviceName" : "iPhone 16 Pro",
+        "exportedFileName" : "C3D04985-5ADD-46E5-8F8F-036BC9365C71.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "11-settings_0_B56712D2-24D2-4998-972E-FF76799B7101.png",
+        "timestamp" : 1796462802.293
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "C3904BA2-4991-4DDB-9E45-41B4ECD9719C",
+        "deviceName" : "iPhone SE (3rd generation)",
+        "exportedFileName" : "6F5909BB-5D3E-41F1-A0BF-A93A5D8B31CB.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "11-settings_0_B99F7BDE-EC1B-49E1-BF8F-3D26FC6AE312.png",
+        "timestamp" : 1796462801.681
+      }
+    ],
+    "testIdentifier" : "VoltaUITests/test08SettingsAndSignOut()",
+    "testIdentifierURL" : "test://com.apple.xcode/Volta/VoltaUITests/VoltaUITests/test08SettingsAndSignOut"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "C63527D5-E40A-4625-BBF1-1DD8637CF522",
+        "deviceName" : "iPhone 16 Pro",
+        "exportedFileName" : "4372B412-245E-4B3D-A783-177967811B69.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "14-dashboard-status-large-text_0_89566D72-B229-4D8C-A310-96AA8358386D.png",
+        "timestamp" : 1796462852.038
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "C63527D5-E40A-4625-BBF1-1DD8637CF522",
+        "deviceName" : "iPhone 16 Pro",
+        "exportedFileName" : "11B05CC8-76C4-4878-99D1-0E9CF43F4D6D.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "13-dashboard-large-text_0_A55993B6-5046-41A4-9F64-89BA3A936FE1.png",
+        "timestamp" : 1796462849.092
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "C63527D5-E40A-4625-BBF1-1DD8637CF522",
+        "deviceName" : "iPhone 16 Pro",
+        "exportedFileName" : "37ABCDC2-418B-409E-994E-E60A6F8652BD.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "12-signin-large-text_0_B0D7330C-9D90-4EE9-8442-B1DC69B544ED.png",
+        "timestamp" : 1796462825.266
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "C3904BA2-4991-4DDB-9E45-41B4ECD9719C",
+        "deviceName" : "iPhone SE (3rd generation)",
+        "exportedFileName" : "669468DB-1C33-4BDF-8DB6-C7E9099246F3.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "14-dashboard-status-large-text_0_00702FFC-77D5-4CA2-8DDF-D390CA71EFBA.png",
+        "timestamp" : 1796462851.535
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "C3904BA2-4991-4DDB-9E45-41B4ECD9719C",
+        "deviceName" : "iPhone SE (3rd generation)",
+        "exportedFileName" : "2CCF8924-B63C-42A6-9A3E-C2339B2A50AB.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "13-dashboard-large-text_0_18A8FC0D-E936-4EAE-B348-2476841AADDF.png",
+        "timestamp" : 1796462847.269
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "C3904BA2-4991-4DDB-9E45-41B4ECD9719C",
+        "deviceName" : "iPhone SE (3rd generation)",
+        "exportedFileName" : "BE609392-D2EF-46A2-9709-500A74533F61.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "12-signin-large-text_0_8DB6E7AC-CAA0-4099-AB8E-3E6D7D5AA442.png",
+        "timestamp" : 1796462825.166
+      }
+    ],
+    "testIdentifier" : "VoltaUITests/test09LargeText()",
+    "testIdentifierURL" : "test://com.apple.xcode/Volta/VoltaUITests/VoltaUITests/test09LargeText"
+  }
+]

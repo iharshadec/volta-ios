@@ -1,0 +1,314 @@
+{
+  "devices" : [
+    {
+      "architecture" : "arm64",
+      "deviceId" : "C63527D5-E40A-4625-BBF1-1DD8637CF522",
+      "deviceName" : "iPhone 16 Pro",
+      "modelName" : "iPhone 16 Pro",
+      "osBuildNumber" : "23C54",
+      "osVersion" : "26.2",
+      "platform" : "iOS Simulator"
+    },
+    {
+      "architecture" : "arm64",
+      "deviceId" : "C3904BA2-4991-4DDB-9E45-41B4ECD9719C",
+      "deviceName" : "iPhone SE (3rd generation)",
+      "modelName" : "iPhone SE (3rd generation)",
+      "osBuildNumber" : "23C54",
+      "osVersion" : "26.2",
+      "platform" : "iOS Simulator"
+    }
+  ],
+  "testNodes" : [
+    {
+      "children" : [
+        {
+          "children" : [
+            {
+              "children" : [
+                {
+                  "children" : [
+                    {
+                      "details" : "iOS Simulator 26.2",
+                      "duration" : "1m 34s",
+                      "durationInSeconds" : 94.09008204936981,
+                      "name" : "iPhone 16 Pro",
+                      "nodeIdentifier" : "C63527D5-E40A-4625-BBF1-1DD8637CF522",
+                      "nodeType" : "Device",
+                      "result" : "Passed"
+                    },
+                    {
+                      "details" : "iOS Simulator 26.2",
+                      "duration" : "1m 32s",
+                      "durationInSeconds" : 92.13376593589783,
+                      "name" : "iPhone SE (3rd generation)",
+                      "nodeIdentifier" : "C3904BA2-4991-4DDB-9E45-41B4ECD9719C",
+                      "nodeType" : "Device",
+                      "result" : "Passed"
+                    }
+                  ],
+                  "duration" : "1m 33s",
+                  "durationInSeconds" : 93.11192399263382,
+                  "name" : "test01SignInValidation()",
+                  "nodeIdentifier" : "VoltaUITests/test01SignInValidation()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/Volta/VoltaUITests/VoltaUITests/test01SignInValidation",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "children" : [
+                    {
+                      "details" : "iOS Simulator 26.2",
+                      "duration" : "2m 35s",
+                      "durationInSeconds" : 155.92305397987366,
+                      "name" : "iPhone 16 Pro",
+                      "nodeIdentifier" : "C63527D5-E40A-4625-BBF1-1DD8637CF522",
+                      "nodeType" : "Device",
+                      "result" : "Passed"
+                    },
+                    {
+                      "details" : "iOS Simulator 26.2",
+                      "duration" : "2m 26s",
+                      "durationInSeconds" : 146.55859005451202,
+                      "name" : "iPhone SE (3rd generation)",
+                      "nodeIdentifier" : "C3904BA2-4991-4DDB-9E45-41B4ECD9719C",
+                      "nodeType" : "Device",
+                      "result" : "Passed"
+                    }
+                  ],
+                  "duration" : "2m 31s",
+                  "durationInSeconds" : 151.24082201719284,
+                  "name" : "test02SignInShowsDashboard()",
+                  "nodeIdentifier" : "VoltaUITests/test02SignInShowsDashboard()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/Volta/VoltaUITests/VoltaUITests/test02SignInShowsDashboard",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "children" : [
+                    {
+                      "details" : "iOS Simulator 26.2",
+                      "duration" : "1m 27s",
+                      "durationInSeconds" : 87.84680092334747,
+                      "name" : "iPhone 16 Pro",
+                      "nodeIdentifier" : "C63527D5-E40A-4625-BBF1-1DD8637CF522",
+                      "nodeType" : "Device",
+                      "result" : "Passed"
+                    },
+                    {
+                      "details" : "iOS Simulator 26.2",
+                      "duration" : "1m 23s",
+                      "durationInSeconds" : 83.21870708465576,
+                      "name" : "iPhone SE (3rd generation)",
+                      "nodeIdentifier" : "C3904BA2-4991-4DDB-9E45-41B4ECD9719C",
+                      "nodeType" : "Device",
+                      "result" : "Passed"
+                    }
+                  ],
+                  "duration" : "1m 25s",
+                  "durationInSeconds" : 85.53275400400162,
+                  "name" : "test03WrongPasswordIsNotRetried()",
+                  "nodeIdentifier" : "VoltaUITests/test03WrongPasswordIsNotRetried()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/Volta/VoltaUITests/VoltaUITests/test03WrongPasswordIsNotRetried",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "children" : [
+                    {
+                      "details" : "iOS Simulator 26.2",
+                      "duration" : "59s",
+                      "durationInSeconds" : 59.998995900154114,
+                      "name" : "iPhone 16 Pro",
+                      "nodeIdentifier" : "C63527D5-E40A-4625-BBF1-1DD8637CF522",
+                      "nodeType" : "Device",
+                      "result" : "Passed"
+                    },
+                    {
+                      "details" : "iOS Simulator 26.2",
+                      "duration" : "1m 4s",
+                      "durationInSeconds" : 64.28635394573212,
+                      "name" : "iPhone SE (3rd generation)",
+                      "nodeIdentifier" : "C3904BA2-4991-4DDB-9E45-41B4ECD9719C",
+                      "nodeType" : "Device",
+                      "result" : "Passed"
+                    }
+                  ],
+                  "duration" : "1m 2s",
+                  "durationInSeconds" : 62.142674922943115,
+                  "name" : "test04MultiFactorExplained()",
+                  "nodeIdentifier" : "VoltaUITests/test04MultiFactorExplained()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/Volta/VoltaUITests/VoltaUITests/test04MultiFactorExplained",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "children" : [
+                    {
+                      "details" : "iOS Simulator 26.2",
+                      "duration" : "52s",
+                      "durationInSeconds" : 52.4139039516449,
+                      "name" : "iPhone 16 Pro",
+                      "nodeIdentifier" : "C63527D5-E40A-4625-BBF1-1DD8637CF522",
+                      "nodeType" : "Device",
+                      "result" : "Passed"
+                    },
+                    {
+                      "details" : "iOS Simulator 26.2",
+                      "duration" : "52s",
+                      "durationInSeconds" : 52.31987202167511,
+                      "name" : "iPhone SE (3rd generation)",
+                      "nodeIdentifier" : "C3904BA2-4991-4DDB-9E45-41B4ECD9719C",
+                      "nodeType" : "Device",
+                      "result" : "Passed"
+                    }
+                  ],
+                  "duration" : "52s",
+                  "durationInSeconds" : 52.366887986660004,
+                  "name" : "test05Offline()",
+                  "nodeIdentifier" : "VoltaUITests/test05Offline()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/Volta/VoltaUITests/VoltaUITests/test05Offline",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "children" : [
+                    {
+                      "details" : "iOS Simulator 26.2",
+                      "duration" : "19s",
+                      "durationInSeconds" : 19.033087968826294,
+                      "name" : "iPhone 16 Pro",
+                      "nodeIdentifier" : "C63527D5-E40A-4625-BBF1-1DD8637CF522",
+                      "nodeType" : "Device",
+                      "result" : "Passed"
+                    },
+                    {
+                      "details" : "iOS Simulator 26.2",
+                      "duration" : "19s",
+                      "durationInSeconds" : 19.022340059280396,
+                      "name" : "iPhone SE (3rd generation)",
+                      "nodeIdentifier" : "C3904BA2-4991-4DDB-9E45-41B4ECD9719C",
+                      "nodeType" : "Device",
+                      "result" : "Passed"
+                    }
+                  ],
+                  "duration" : "19s",
+                  "durationInSeconds" : 19.027714014053345,
+                  "name" : "test06ConnectionLostAndKeepShowing()",
+                  "nodeIdentifier" : "VoltaUITests/test06ConnectionLostAndKeepShowing()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/Volta/VoltaUITests/VoltaUITests/test06ConnectionLostAndKeepShowing",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "children" : [
+                    {
+                      "details" : "iOS Simulator 26.2",
+                      "duration" : "14s",
+                      "durationInSeconds" : 14.004948019981384,
+                      "name" : "iPhone 16 Pro",
+                      "nodeIdentifier" : "C63527D5-E40A-4625-BBF1-1DD8637CF522",
+                      "nodeType" : "Device",
+                      "result" : "Passed"
+                    },
+                    {
+                      "details" : "iOS Simulator 26.2",
+                      "duration" : "14s",
+                      "durationInSeconds" : 14.006626963615417,
+                      "name" : "iPhone SE (3rd generation)",
+                      "nodeIdentifier" : "C3904BA2-4991-4DDB-9E45-41B4ECD9719C",
+                      "nodeType" : "Device",
+                      "result" : "Passed"
+                    }
+                  ],
+                  "duration" : "14s",
+                  "durationInSeconds" : 14.0057874917984,
+                  "name" : "test07Throttled()",
+                  "nodeIdentifier" : "VoltaUITests/test07Throttled()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/Volta/VoltaUITests/VoltaUITests/test07Throttled",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "children" : [
+                    {
+                      "details" : "iOS Simulator 26.2",
+                      "duration" : "54s",
+                      "durationInSeconds" : 54.906590938568115,
+                      "name" : "iPhone 16 Pro",
+                      "nodeIdentifier" : "C63527D5-E40A-4625-BBF1-1DD8637CF522",
+                      "nodeType" : "Device",
+                      "result" : "Passed"
+                    },
+                    {
+                      "details" : "iOS Simulator 26.2",
+                      "duration" : "54s",
+                      "durationInSeconds" : 54.83890199661255,
+                      "name" : "iPhone SE (3rd generation)",
+                      "nodeIdentifier" : "C3904BA2-4991-4DDB-9E45-41B4ECD9719C",
+                      "nodeType" : "Device",
+                      "result" : "Passed"
+                    }
+                  ],
+                  "duration" : "54s",
+                  "durationInSeconds" : 54.87274646759033,
+                  "name" : "test08SettingsAndSignOut()",
+                  "nodeIdentifier" : "VoltaUITests/test08SettingsAndSignOut()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/Volta/VoltaUITests/VoltaUITests/test08SettingsAndSignOut",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "children" : [
+                    {
+                      "details" : "iOS Simulator 26.2",
+                      "duration" : "44s",
+                      "durationInSeconds" : 44.19038105010986,
+                      "name" : "iPhone 16 Pro",
+                      "nodeIdentifier" : "C63527D5-E40A-4625-BBF1-1DD8637CF522",
+                      "nodeType" : "Device",
+                      "result" : "Passed"
+                    },
+                    {
+                      "details" : "iOS Simulator 26.2",
+                      "duration" : "44s",
+                      "durationInSeconds" : 44.07443594932556,
+                      "name" : "iPhone SE (3rd generation)",
+                      "nodeIdentifier" : "C3904BA2-4991-4DDB-9E45-41B4ECD9719C",
+                      "nodeType" : "Device",
+                      "result" : "Passed"
+                    }
+                  ],
+                  "duration" : "44s",
+                  "durationInSeconds" : 44.13240849971771,
+                  "name" : "test09LargeText()",
+                  "nodeIdentifier" : "VoltaUITests/test09LargeText()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/Volta/VoltaUITests/VoltaUITests/test09LargeText",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                }
+              ],
+              "name" : "VoltaUITests",
+              "nodeIdentifierURL" : "test://com.apple.xcode/Volta/VoltaUITests/VoltaUITests",
+              "nodeType" : "Test Suite",
+              "result" : "Passed"
+            }
+          ],
+          "name" : "VoltaUITests",
+          "nodeIdentifierURL" : "test://com.apple.xcode/Volta/VoltaUITests",
+          "nodeType" : "UI test bundle",
+          "result" : "Passed"
+        }
+      ],
+      "name" : "Volta",
+      "nodeType" : "Test Plan",
+      "result" : "Passed"
+    }
+  ],
+  "testPlanConfigurations" : [
+    {
+      "configurationId" : "1",
+      "configurationName" : "Test Scheme Action"
+    }
+  ]
+}
